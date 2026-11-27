@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXNESS VIP PORTAL | Institutional Trading & Premium Indicator Access</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090E',
+                        cardbg: '#0E121B',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Dark-Mode Styling & Glassmorphism */
+        body {
+            background-color: #07090E;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.07) 0%, transparent 40%);
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(14, 18, 27, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
+        }
+
+        .glass-card-gold {
+            background: linear-gradient(145deg, rgba(20, 25, 38, 0.92), rgba(11, 14, 22, 0.96));
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.08);
+        }
+
+        .step-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 15px 35px -10px rgba(245, 158, 11, 0.16);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gold-btn:hover {
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5);
+            transform: translateY(-1px);
+        }
+
+        /* Pulse animation for Floating Telegram Help Button */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            70% {
+                transform: scale(1.28);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1.28);
+                opacity: 0;
+            }
+        }
+
+        .telegram-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background: #229ED9;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #07090E;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- =====================================================================
+         OWNER CONFIGURATION SECTION (Editable via Admin Panel or Directly Here)
+         ===================================================================== -->
+    <script>
+        const DEFAULT_CONFIG = {
+            // 1. Official Exness Partner Registration Link:
+            exnessRegisterLink: "https://one.toexness.com/a/dspeil2bn3",
+
+            // 2. Partner Change Link & Partner Code:
+            partnerChangeLink: "https://one.toexness.com/a/dspeil2bn3",
+            partnerCode: "dspeil2bn3",
+
+            // 3. Telegram Support Inbox Link (@avenexfx):
+            telegramHelpLink: "https://t.me/avenexfx",
+
+            // 4. Admin Dashboard Password:
+            adminPassword: "rakib0177",
+
+            // 5. Default Premium Indicator Script (Editable live inside Admin Panel):
+            indicatorCode: `//@version=5
+indicator("EXNESS VIP INSTITUTIONAL TREND PRO", overlay=true, max_labels_count=500)
+
+// Institutional EMA Cloud & Momentum Engine
+fastLen = input.int(21, "Fast Institutional EMA", minval=1)
+slowLen = input.int(55, "Slow Institutional EMA", minval=1)
+rsiLen  = input.int(14, "Momentum Filter Length", minval=1)
+
+fastEMA = ta.ema(close, fastLen)
+slowEMA = ta.ema(close, slowLen)
+rsiVal  = ta.rsi(close, rsiLen)
+
+bullTrend = fastEMA > slowEMA and rsiVal > 50
+bearTrend = fastEMA < slowEMA and rsiVal < 50
+
+buySignal  = ta.crossover(fastEMA, slowEMA) and rsiVal > 50
+sellSignal = ta.crossunder(fastEMA, slowEMA) and rsiVal < 50
+
+plot(fastEMA, "Fast EMA", color=color.new(#F59E0B, 0), linewidth=2)
+plot(slowEMA, "Slow EMA", color=color.new(#10B981, 0), linewidth=2)
+
+plotshape(buySignal, title="VIP BUY", location=location.belowbar, color=color.new(#10B981, 0), style=shape.labelup, text="VIP BUY", textcolor=color.white, size=size.small)
+plotshape(sellSignal, title="VIP SELL", location=location.abovebar, color=color.new(#EF4444, 0), style=shape.labeldown, text="VIP SELL", textcolor=color.white, size=size.small)`
+        };
+    </script>
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07090E]/90 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-extrabold text-lg shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold tracking-wide text-white text-base sm:text-lg">EXNESS <span
+                                class="gold-gradient-text">VIP PORTAL</span></span>
+                        <span
+                            class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Official
+                            Partner</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400">Institutional Indicator & Partner Access</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Unique User ID Badge + Admin Trigger -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="copyDirectText(getOrCreateUserId(), 'Your Unique User ID copied!')"
+                    title="Click to copy your unique User ID"
+                    class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-500/30 flex items-center gap-2 text-xs transition">
+                    <i class="fa-solid fa-id-card text-amber-400"></i>
+                    <span class="text-gray-400 hidden sm:inline">User ID:</span>
+                    <span id="navUserIdDisplay" class="font-mono font-bold text-amber-300">VIP-00000</span>
+                    <i class="fa-regular fa-copy text-gray-400 text-[11px]"></i>
+                </button>
+
+                <button onclick="openAdminLogin()"
+                    class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-xs font-semibold text-gray-300 hover:text-amber-300 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA
+         ===================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+        <!-- HERO HEADER -->
+        <section class="text-center max-w-3xl mx-auto space-y-3">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>VIP Client Onboarding & Indicator Activation</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Unlock Your <span class="gold-gradient-text">Premium Trading Indicator</span>
+            </h1>
+            <p class="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Complete the steps below to register or link your Exness trading account under our official partner
+                network, submit verification proof, and unlock instant access to our institutional Pine Script
+                indicator.
+            </p>
+        </section>
+
+        <!-- 5-STEP GRID DASHBOARD -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6">
+
+            <!-- =============================================================
+                 STEP 01: CREATE EXNESS ACCOUNT
+                 ============================================================= -->
+            <div
+                class="lg:col-span-2 glass-card step-card rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-amber-500/5 rounded-bl-full pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-xs tracking-wider uppercase border border-amber-500/20">
+                            Step 01
+                        </span>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-user-plus text-lg"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Create Exness Account</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Don't have an Exness account yet? Register directly through our official partner link below to
+                        automatically qualify for VIP indicator access.
+                    </p>
+                </div>
+
+                <a id="exnessAccountBtn" href="https://one.toexness.com/a/dspeil2bn3" target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="showToast('Redirecting to Official Exness Registration Portal...', 'info')"
+                    class="gold-btn w-full py-3.5 px-5 rounded-xl text-black font-bold text-sm flex items-center justify-center gap-2.5 group">
+                    <span>Create Exness Account</span>
+                    <i
+                        class="fa-solid fa-arrow-up-right-from-square transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+            </div>
+
+            <!-- =============================================================
+                 STEP 02: PARTNER CHANGE GUIDE (Sequential Interactive Steps)
+                 ============================================================= -->
+            <div
+                class="lg:col-span-2 glass-card step-card rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-blue-500/5 rounded-bl-full pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="px-3 py-1 rounded-lg bg-blue-500/15 text-blue-400 font-bold text-xs tracking-wider uppercase border border-blue-500/20">
+                            Step 02
+                        </span>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                            <i class="fa-solid fa-arrows-rotate text-lg"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Partner Change Guide</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Already own an Exness account? Click below to copy our Partner Link & Code pinned at the top and
+                        follow the step-by-step instructions to switch your partner.
+                    </p>
+                </div>
+
+                <button onclick="openPartnerModal()"
+                    class="w-full py-3.5 px-5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 hover:text-white font-bold text-sm flex items-center justify-center gap-2.5 transition">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Open Partner Change Guide</span>
+                </button>
+            </div>
+
+            <!-- =============================================================
+                 STEP 03: DOCUMENT SUBMIT (VERIFICATION)
+                 ============================================================= -->
+            <div
+                class="lg:col-span-2 glass-card step-card rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-emerald-500/5 rounded-bl-full pointer-events-none">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-xs tracking-wider uppercase border border-emerald-500/20">
+                            Step 03
+                        </span>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-file-shield text-lg"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Document Submit</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Submit your <span class="text-gray-200">Account ID</span>, <span class="text-gray-200">Exness
+                            ID</span>, and <span class="text-gray-200">Verified Account Screenshot</span>. Your unique
+                        User ID is automatically attached for admin review.
+                    </p>
+                </div>
+
+                <button onclick="openSubmitModal()" id="step3ActionBtn"
+                    class="w-full py-3.5 px-5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 hover:text-white font-bold text-sm flex items-center justify-center gap-2.5 transition">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span id="step3BtnText">Document Submit</span>
+                </button>
+            </div>
+
+            <!-- =============================================================
+                 STEP 04: YOUR PREMIUM INDICATOR (LOCKED / UNLOCKED VAULT)
+                 ============================================================= -->
+            <div id="step4Card"
+                class="lg:col-span-3 glass-card-gold step-card rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs tracking-wider uppercase border border-amber-400/30">
+                            Step 04 • VIP Vault
+                        </span>
+                        <div id="step4LockIconBox"
+                            class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400">
+                            <i id="step4LockIcon" class="fa-solid fa-lock text-lg"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Your Premium Indicator</h2>
+                    <p id="step4Desc" class="text-gray-400 text-sm leading-relaxed mb-6">
+                        This vault unlocks automatically once an administrator approves your submitted verification
+                        documents, granting one-click access to copy our proprietary Pine Script indicator code.
+                    </p>
+                </div>
+
+                <button onclick="handleIndicatorAccess()" id="step4Btn"
+                    class="w-full py-3.5 px-5 rounded-xl bg-gray-800/90 hover:bg-gray-800 border border-amber-500/40 text-amber-300 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition">
+                    <i id="step4BtnIcon" class="fa-solid fa-lock"></i>
+                    <span id="step4BtnText">Your Premium Indicator</span>
+                </button>
+            </div>
+
+            <!-- =============================================================
+                 STEP 05: PINE SCRIPT SETUP (TRADINGVIEW INSTALLATION GUIDE)
+                 ============================================================= -->
+            <div
+                class="lg:col-span-3 md:col-span-2 glass-card step-card rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between border border-purple-500/25">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-bl-full pointer-events-none">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="px-3 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold text-xs tracking-wider uppercase border border-purple-500/30">
+                            Step 05 • Chart Setup
+                        </span>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                            <i class="fa-solid fa-chart-line text-lg"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-2">Pine Script Setup</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        After copying your approved indicator script in Step 04, open our interactive TradingView Pine
+                        Editor walkthrough or launch TradingView Chart directly to activate your VIP signals.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="openPineSetupModal()"
+                        class="flex-1 py-3.5 px-4 rounded-xl bg-purple-600/25 hover:bg-purple-600/35 border border-purple-500/40 text-purple-200 hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Pine Script Setup Guide</span>
+                    </button>
+                    <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer"
+                        onclick="showToast('Launching TradingView Chart...', 'info')"
+                        class="py-3.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 hover:text-amber-300 font-semibold text-sm flex items-center justify-center gap-2 transition shrink-0">
+                        <span>Open TradingView</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LIVE USER SUBMISSION STATUS BANNER (Visible after user submits documents) -->
+        <section id="userStatusCard"
+            class="hidden glass-card rounded-2xl p-5 sm:p-6 border border-white/10 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div id="statusIconWrapper"
+                        class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl shrink-0">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-bold text-white text-base">Verification Submission Status</h3>
+                            <span id="statusPill"
+                                class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                Pending Approval
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                            User ID: <span id="displayUserId" class="text-amber-400 font-mono font-bold">---</span>
+                            &nbsp;|&nbsp;
+                            Account ID: <span id="displayAccId" class="text-gray-200 font-mono">---</span> &nbsp;|&nbsp;
+                            Exness ID: <span id="displayExnessId" class="text-gray-200 font-mono">---</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="w-full sm:w-auto flex justify-end">
+                    <button onclick="handleIndicatorAccess()"
+                        class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-amber-400 transition">
+                        Check Indicator Access <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-white/5 py-6 px-4 text-center text-xs text-gray-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 <span class="text-gray-300 font-semibold">EXNESS VIP PORTAL</span>. All Rights Reserved.</p>
+            <p class="text-gray-500">Risk Disclosure: Financial trading carries high risk. Trade responsibly.</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         FLOATING BOTTOM-RIGHT TELEGRAM HELP BUTTON
+         ===================================================================== -->
+    <a id="telegramFloatingBtn" href="https://t.me/avenexfx" target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-5 right-5 z-50 flex flex-col items-center group cursor-pointer"
+        title="Message @avenexfx on Telegram">
+        <div
+            class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#1d8ac2] to-[#2AABEE] text-white flex items-center justify-center shadow-xl shadow-sky-500/30 telegram-pulse transition-transform duration-300 group-hover:scale-110">
+            <i class="fa-brands fa-telegram text-2xl sm:text-3xl"></i>
+        </div>
+        <span
+            class="mt-1.5 px-2.5 py-0.5 rounded-full bg-gray-900/95 border border-sky-500/40 text-[11px] font-bold text-sky-400 tracking-wide shadow-md">
+            Help (@avenexfx)
+        </span>
+    </a>
+
+    <!-- =====================================================================
+         MODAL 1: STEP 02 - PARTNER CHANGE STEP-BY-STEP GUIDE
+         ===================================================================== -->
+    <div id="partnerModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div
+            class="glass-card border border-blue-500/30 rounded-2xl max-w-lg w-full p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal('partnerModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-400 text-xs font-bold">STEP 02</span>
+                <h3 class="text-xl font-bold text-white">Partner Change Instructions</h3>
+            </div>
+            <p class="text-xs text-gray-400 mb-5">Copy the Official Partner Link or Code pinned at the top, then reveal
+                each step below:</p>
+
+            <!-- TOP PINNED PARTNER LINK & CODE BOX -->
+            <div class="p-4 rounded-xl bg-gradient-to-r from-blue-950/60 to-slate-900 border border-blue-500/40 mb-6">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+                        <i class="fa-solid fa-link mr-1"></i> Official Partner Link (Copy First)
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 bg-black/50 p-2.5 rounded-lg border border-white/10">
+                    <input id="partnerLinkInput" type="text" readonly value="https://one.toexness.com/a/dspeil2bn3"
+                        class="bg-transparent text-xs sm:text-sm text-amber-300 font-mono w-full focus:outline-none">
+                    <button onclick="copyText('partnerLinkInput', 'Partner Link copied to clipboard!')"
+                        class="px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold shrink-0 transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Copy Link
+                    </button>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-xs text-gray-400">
+                    <span>Partner Code: <strong id="partnerCodeDisplay"
+                            class="text-white font-mono">dspeil2bn3</strong></span>
+                    <button
+                        onclick="copyDirectText(document.getElementById('partnerCodeDisplay').innerText, 'Partner Code copied to clipboard!')"
+                        class="text-blue-400 hover:underline font-medium">
+                        Copy Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEQUENTIAL REVEAL STEPS CONTAINER -->
+            <div class="space-y-3 mb-6" id="partnerStepsList">
+                <!-- Step 1 (Visible initially) -->
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex gap-3 items-start">
+                    <span
+                        class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div class="text-sm text-gray-200 leading-relaxed">
+                        Log in to your <strong class="text-white">Exness Personal Area</strong> and click the <strong
+                            class="text-blue-400">Live Chat</strong> support icon located in the bottom-right corner.
+                    </div>
+                </div>
+
+                <!-- Step 2 (Revealed on 1st click) -->
+                <div id="pStep2"
+                    class="hidden p-3.5 rounded-xl bg-white/5 border border-white/10 flex gap-3 items-start">
+                    <span
+                        class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div class="text-sm text-gray-200 leading-relaxed">
+                        In the chat window, type <strong class="text-amber-400">"Change Partner"</strong> and send. The
+                        automated assistant will provide a direct link to the Partner Change Request form—click it.
+                    </div>
+                </div>
+
+                <!-- Step 3 (Revealed on 2nd click) -->
+                <div id="pStep3"
+                    class="hidden p-3.5 rounded-xl bg-white/5 border border-white/10 flex gap-3 items-start">
+                    <span
+                        class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div class="text-sm text-gray-200 leading-relaxed">
+                        Paste our <strong class="text-white">Partner Link or Partner Code</strong> (copied from the top
+                        box above) into the <em>New Partner</em> field, select <em>"Trading signals & education"</em> as
+                        the reason, and submit.
+                    </div>
+                </div>
+
+                <!-- Step 4 (Revealed on 3rd click) -->
+                <div id="pStep4"
+                    class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex gap-3 items-start">
+                    <span
+                        class="w-6 h-6 rounded-full bg-emerald-500 text-black text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <div class="text-sm text-emerald-200 leading-relaxed">
+                        Confirm the verification code sent to your registered email. Partner reassignment completes
+                        within 24 hours. Once confirmed, proceed to <strong class="text-white">Step 03 (Document
+                            Submit)</strong>!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Step Reveal Button -->
+            <div class="flex items-center justify-between gap-3">
+                <span id="stepCounterText" class="text-xs text-gray-400">Showing Step 1 of 4</span>
+                <button id="revealNextStepBtn" onclick="revealNextPartnerStep()"
+                    class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition flex items-center gap-2">
+                    <span>Show Next Step</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: STEP 03 - DOCUMENT SUBMIT FORM
+         ===================================================================== -->
+    <div id="submitModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div
+            class="glass-card border border-emerald-500/30 rounded-2xl max-w-lg w-full p-6 sm:p-7 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('submitModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-1">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">STEP 03</span>
+                <h3 class="text-xl font-bold text-white">Document Submit</h3>
+            </div>
+            <p class="text-xs text-gray-400 mb-5">Enter your accurate account details and upload a clear screenshot of
+                your verified Exness profile.</p>
+
+            <!-- Auto-Assigned User ID Banner -->
+            <div
+                class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 mb-4">
+                <div class="flex items-center gap-2 text-xs">
+                    <i class="fa-solid fa-fingerprint text-amber-400"></i>
+                    <span class="text-gray-300">Your Tracking User ID:</span>
+                </div>
+                <span id="submitModalUserId" class="font-mono font-extrabold text-sm text-amber-400">VIP-00000</span>
+            </div>
+
+            <form id="verificationForm" onsubmit="handleDocumentSubmit(event)" class="space-y-4">
+                <!-- Field 1: Your Account ID -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
+                        Your Account ID <span class="text-red-400">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                            <i class="fa-solid fa-id-badge"></i>
+                        </span>
+                        <input type="text" id="inputAccountId" required
+                            placeholder="Enter your Trading Account ID or Name"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-emerald-500 text-sm text-white placeholder-gray-500 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Field 2: Exness ID -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
+                        Exness ID <span class="text-red-400">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                            <i class="fa-solid fa-hashtag"></i>
+                        </span>
+                        <input type="text" id="inputExnessId" required placeholder="e.g. 198472610"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-emerald-500 text-sm text-white font-mono placeholder-gray-500 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Field 3: Your Verified Account Screenshot (SS) -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
+                        Your Verified Account Screenshot (SS) <span class="text-red-400">*</span>
+                    </label>
+                    <label for="inputScreenshot"
+                        class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-white/15 hover:border-emerald-500/60 rounded-xl cursor-pointer bg-black/40 hover:bg-black/60 transition relative overflow-hidden group">
+                        <div id="uploadPlaceholder"
+                            class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                            <i
+                                class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <p class="text-xs text-gray-300 font-medium">Click to upload your verified account
+                                screenshot</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Supports PNG, JPG, or WEBP (Max 5MB)</p>
+                        </div>
+                        <img id="screenshotPreview" src="" alt="Screenshot Preview"
+                            class="hidden w-full h-full object-contain p-2">
+                        <input id="inputScreenshot" type="file" accept="image/*" required class="hidden"
+                            onchange="previewUploadedImage(event)">
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Submit Verification</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: STEP 04 - PREMIUM INDICATOR VAULT (LOCKED OR APPROVED)
+         ===================================================================== -->
+    <div id="indicatorModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-card-gold rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('indicatorModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- STATE A: NOT APPROVED (LOCKED SCREEN) -->
+            <div id="indicatorLockedView" class="text-center py-8 px-4">
+                <div
+                    class="w-20 h-20 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg shadow-red-500/10">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <span
+                    class="px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold uppercase tracking-wider border border-red-500/30">
+                    Pending Verification
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-4 mb-2">
+                    Admin Not Approved, Please Wait
+                </h3>
+                <p class="text-gray-400 text-sm max-w-md mx-auto leading-relaxed mb-6">
+                    Your account verification has not been approved by an administrator yet. Please ensure you have
+                    submitted your documents in Step 03 and wait for review. For priority assistance, contact <span
+                        class="text-sky-400 font-semibold">@avenexfx</span> via the Telegram Help button.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="closeModal('indicatorModal'); openSubmitModal();"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-sm font-bold transition">
+                        Submit Documents Now
+                    </button>
+                    <button onclick="closeModal('indicatorModal')"
+                        class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-sm font-semibold transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATE B: APPROVED (UNLOCKED PREMIUM CODE VAULT) -->
+            <div id="indicatorUnlockedView" class="hidden">
+                <div class="flex items-center gap-3 mb-4">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-xl font-extrabold text-white">Your Premium Indicator</h3>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold border border-emerald-500/30">VIP
+                                APPROVED</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Copy the complete script below and follow Step 05 (Pine Script
+                            Setup) to add it to TradingView.</p>
+                    </div>
+                </div>
+
+                <!-- Code Box Header with One-Click Copy Button -->
+                <div class="rounded-xl overflow-hidden border border-amber-500/30 bg-[#05070B]">
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-white/5 border-b border-white/10">
+                        <span class="text-xs font-mono text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-code"></i> VIP_Indicator_Script.pine
+                        </span>
+                        <button id="copyCodeTopBtn" onclick="copyIndicatorCode()"
+                            class="gold-btn px-4 py-1.5 rounded-lg text-black text-xs font-extrabold flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyCodeBtnLabel">Copy Code</span>
+                        </button>
+                    </div>
+                    <textarea id="premiumCodeTextarea" readonly rows="11"
+                        class="w-full p-4 bg-transparent text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
+                    <button onclick="closeModal('indicatorModal'); openPineSetupModal();"
+                        class="text-purple-300 hover:text-purple-200 font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i> Need help installing? Open Step 05: Pine Script Setup
+                    </button>
+                    <button onclick="copyIndicatorCode()" class="text-amber-400 hover:underline font-semibold">Copy
+                        Entire Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3.5: STEP 05 - PINE SCRIPT SETUP INTERACTIVE GUIDE
+         ===================================================================== -->
+    <div id="pineSetupModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div
+            class="glass-card border border-purple-500/35 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('pineSetupModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">STEP 05</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Pine Script Setup Guide</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 mb-6">Follow these 4 quick steps to activate your VIP indicator
+                on any TradingView chart (Web or Mobile App):</p>
+
+            <div class="space-y-4 mb-6">
+                <!-- Step 1 -->
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex gap-3.5 items-start">
+                    <span
+                        class="w-7 h-7 rounded-full bg-purple-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white mb-1">Copy Your Approved Pine Script</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Open <strong class="text-amber-400">Step 04 (Your Premium Indicator)</strong> once approved
+                            by the admin and click the <strong class="text-white">"Copy Code"</strong> button to copy
+                            the complete script to your clipboard.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex gap-3.5 items-start">
+                    <span
+                        class="w-7 h-7 rounded-full bg-purple-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white mb-1">Open TradingView & Launch Pine Editor</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Go to <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer"
+                                class="text-purple-300 underline font-semibold">TradingView.com</a>, open any currency
+                            pair or Gold (<span class="font-mono text-amber-300">XAUUSD</span>) chart, and click the
+                            <strong class="text-white">"Pine Editor"</strong> tab at the bottom toolbar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex gap-3.5 items-start">
+                    <span
+                        class="w-7 h-7 rounded-full bg-purple-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white mb-1">Replace Default Code & Paste VIP Script</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Select all existing placeholder text inside the Pine Editor (<kbd
+                                class="px-1.5 py-0.5 rounded bg-black/60 border border-white/20 text-[11px]">Ctrl +
+                                A</kbd> / <kbd
+                                class="px-1.5 py-0.5 rounded bg-black/60 border border-white/20 text-[11px]">Cmd +
+                                A</kbd>), delete it, and paste (<kbd
+                                class="px-1.5 py-0.5 rounded bg-black/60 border border-white/20 text-[11px]">Ctrl +
+                                V</kbd>) your copied VIP indicator script.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex gap-3.5 items-start">
+                    <span
+                        class="w-7 h-7 rounded-full bg-emerald-500 text-black text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-emerald-300 mb-1">Click "Save" & "Add to Chart"</h4>
+                        <p class="text-xs text-emerald-100/90 leading-relaxed">
+                            Click <strong class="text-white">"Save"</strong> and then click <strong
+                                class="text-amber-300">"Add to chart"</strong> on the top-right of the Pine Editor. Your
+                            institutional Buy/Sell signals and trend lines will appear immediately!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <button onclick="closeModal('pineSetupModal'); handleIndicatorAccess();"
+                    class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold transition">
+                    <i class="fa-solid fa-code mr-1.5"></i> Go to Step 04: Get Script
+                </button>
+                <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer"
+                    class="gold-btn px-5 py-2.5 rounded-xl text-black text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                    <span>Launch TradingView Chart</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: ADMIN LOGIN MODAL
+         ===================================================================== -->
+    <div id="adminLoginModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-card border border-amber-500/30 rounded-2xl max-w-sm w-full p-6 relative">
+            <button onclick="closeModal('adminLoginModal')"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Admin Panel Login</h3>
+                <p class="text-xs text-gray-400 mt-1">Enter administrator password to continue</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <input type="password" id="adminPasswordInput" required placeholder="Enter Admin Password"
+                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 focus:border-amber-500 text-sm text-white focus:outline-none">
+                <button type="submit" class="gold-btn w-full py-3 rounded-xl text-black font-bold text-sm">
+                    Access Admin Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 5: FULL ADMIN DASHBOARD PANEL
+         ===================================================================== -->
+    <div id="adminDashboardModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-lg p-3 sm:p-5">
+        <div
+            class="glass-card border border-amber-500/30 rounded-2xl max-w-5xl w-full p-5 sm:p-7 relative max-h-[92vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-white">VIP Admin Control Panel</h3>
+                        <p class="text-xs text-gray-400">Review user verification requests, approve indicator access,
+                            and configure portal links</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('adminDashboardModal')"
+                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-500/20 text-gray-300 hover:text-red-400 text-xs font-bold transition">
+                    <i class="fa-solid fa-xmark mr-1"></i> Close Panel
+                </button>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-3">
+                <button onclick="switchAdminTab('submissions')" id="tabBtnSubmissions"
+                    class="px-4 py-2 rounded-xl bg-amber-500 text-black text-xs font-bold transition">
+                    <i class="fa-solid fa-users-check mr-1.5"></i> Verification Requests (<span
+                        id="submissionCountBadge">0</span>)
+                </button>
+                <button onclick="switchAdminTab('settings')" id="tabBtnSettings"
+                    class="px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 text-xs font-bold transition">
+                    <i class="fa-solid fa-code mr-1.5"></i> Indicator Code & Links Setup
+                </button>
+            </div>
+
+            <!-- TAB 1: VERIFICATION REQUESTS LIST -->
+            <div id="adminTabSubmissions">
+                <div id="adminSubmissionsList" class="space-y-4">
+                    <!-- Dynamic submissions rendered here -->
+                </div>
+            </div>
+
+            <!-- TAB 2: INDICATOR CODE & LINKS SETUP -->
+            <div id="adminTabSettings" class="hidden space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Exness Registration Link</label>
+                        <input type="text" id="adminInputExnessLink"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-amber-300 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Partner Change Link</label>
+                        <input type="text" id="adminInputPartnerLink"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-amber-300 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Partner Code</label>
+                        <input type="text" id="adminInputPartnerCode"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Telegram Support Link</label>
+                        <input type="text" id="adminInputTelegramLink"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-sky-400 font-mono">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-amber-400 mb-1.5">
+                        <i class="fa-solid fa-terminal mr-1"></i> Premium Indicator Code (Displayed to approved users in
+                        Step 04)
+                    </label>
+                    <textarea id="adminInputIndicatorCode" rows="10"
+                        class="w-full p-4 rounded-xl bg-black/70 border border-amber-500/30 text-emerald-300 font-mono text-xs focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="saveAdminSettings()"
+                        class="gold-btn px-6 py-3 rounded-xl text-black font-extrabold text-sm">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Configuration
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         IMAGE LIGHTBOX MODAL (Full-size Screenshot Viewer for Admin)
+         ===================================================================== -->
+    <div id="imageLightboxModal" onclick="closeModal('imageLightboxModal')"
+        class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4 cursor-zoom-out">
+        <img id="lightboxImg" src="" alt="Full Verified Screenshot"
+            class="max-w-full max-h-[90vh] rounded-xl border border-white/20 shadow-2xl">
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        const STORAGE_KEYS = {
+            CONFIG: 'exness_vip_portal_config_avenexfx_v4',
+            SUBMISSIONS: 'exness_vip_submissions_en_v2',
+            USER_ID: 'exness_vip_unique_user_id_v2',
+            CURRENT_SUB_ID: 'exness_vip_current_sub_id_v2'
+        };
+
+        let currentPartnerStep = 1;
+        let uploadedScreenshotBase64 = "";
+
+        // Generate or retrieve persistent Unique User ID (VIP-XXXXX)
+        function getOrCreateUserId() {
+            let uid = localStorage.getItem(STORAGE_KEYS.USER_ID);
+            if (!uid) {
+                const randomNum = Math.floor(10000 + Math.random() * 90000);
+                uid = `VIP-${randomNum}`;
+                localStorage.setItem(STORAGE_KEYS.USER_ID, uid);
+            }
+            return uid;
+        }
+
+        // Load saved configuration or fallback to DEFAULT_CONFIG
+        function getPortalConfig() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.CONFIG);
+                if (saved) {
+                    return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error("Config load error:", e);
+            }
+            return { ...DEFAULT_CONFIG };
+        }
+
+        // Load all verification submissions
+        function getSubmissions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveSubmissions(list) {
+            localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
+        }
+
+        // Find current user's latest submission
+        function getCurrentUserSubmission() {
+            const uid = getOrCreateUserId();
+            const subId = localStorage.getItem(STORAGE_KEYS.CURRENT_SUB_ID);
+            const list = getSubmissions();
+            if (subId) {
+                const foundById = list.find(item => item.id === subId);
+                if (foundById) return foundById;
+            }
+            return list.find(item => item.userId === uid) || null;
+        }
+
+        // Apply configuration values and user status across the UI
+        function syncPortalUI() {
+            const cfg = getPortalConfig();
+            const uid = getOrCreateUserId();
+
+            // Set User ID displays
+            const navUid = document.getElementById('navUserIdDisplay');
+            if (navUid) navUid.textContent = uid;
+            const modalUid = document.getElementById('submitModalUserId');
+            if (modalUid) modalUid.textContent = uid;
+
+            // Set links & partner code
+            const exnessBtn = document.getElementById('exnessAccountBtn');
+            if (exnessBtn) exnessBtn.href = cfg.exnessRegisterLink;
+
+            const partnerInput = document.getElementById('partnerLinkInput');
+            if (partnerInput) partnerInput.value = cfg.partnerChangeLink;
+
+            const partnerCodeEl = document.getElementById('partnerCodeDisplay');
+            if (partnerCodeEl) partnerCodeEl.textContent = cfg.partnerCode;
+
+            const tgBtn = document.getElementById('telegramFloatingBtn');
+            if (tgBtn) tgBtn.href = cfg.telegramHelpLink;
+
+            const codeArea = document.getElementById('premiumCodeTextarea');
+            if (codeArea) codeArea.value = cfg.indicatorCode;
+
+            // Update User Submission Status & Step 04 Lock/Unlock State
+            const sub = getCurrentUserSubmission();
+            const statusCard = document.getElementById('userStatusCard');
+            const step4LockIconBox = document.getElementById('step4LockIconBox');
+            const step4LockIcon = document.getElementById('step4LockIcon');
+            const step4Btn = document.getElementById('step4Btn');
+            const step4BtnIcon = document.getElementById('step4BtnIcon');
+            const step4BtnText = document.getElementById('step4BtnText');
+            const step3BtnText = document.getElementById('step3BtnText');
+
+            if (sub) {
+                statusCard.classList.remove('hidden');
+                document.getElementById('displayUserId').textContent = sub.userId;
+                document.getElementById('displayAccId').textContent = sub.accountId;
+                document.getElementById('displayExnessId').textContent = sub.exnessId;
+
+                const pill = document.getElementById('statusPill');
+                const iconWrap = document.getElementById('statusIconWrapper');
+
+                if (sub.status === 'approved') {
+                    pill.textContent = 'Approved • VIP Active';
+                    pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                    iconWrap.className = 'w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl shrink-0';
+                    iconWrap.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+
+                    // Unlock Step 04 UI
+                    step4LockIconBox.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400';
+                    step4LockIcon.className = 'fa-solid fa-lock-open text-lg';
+                    step4Btn.className = 'gold-btn w-full py-3.5 px-5 rounded-xl text-black font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 transition';
+                    step4BtnIcon.className = 'fa-solid fa-code';
+                    step4BtnText.textContent = 'Open Premium Indicator Code';
+                    step3BtnText.textContent = 'Resubmit Documents';
+                } else if (sub.status === 'rejected') {
+                    pill.textContent = 'Rejected • Resubmit Required';
+                    pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/20 text-red-300 border border-red-500/30';
+                    iconWrap.className = 'w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-xl shrink-0';
+                    iconWrap.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                    step3BtnText.textContent = 'Resubmit Documents';
+                } else {
+                    pill.textContent = 'Pending Admin Approval';
+                    pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                    iconWrap.className = 'w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0';
+                    iconWrap.innerHTML = '<i class="fa-solid fa-hourglass-half"></i>';
+                    step3BtnText.textContent = 'Update Submitted Docs';
+                }
+            }
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // Step 02: Partner Change Sequential Steps
+        function openPartnerModal() {
+            currentPartnerStep = 1;
+            ['pStep2', 'pStep3', 'pStep4'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById('stepCounterText').textContent = 'Showing Step 1 of 4';
+            const btn = document.getElementById('revealNextStepBtn');
+            btn.classList.remove('hidden');
+            openModal('partnerModal');
+        }
+
+        function revealNextPartnerStep() {
+            if (currentPartnerStep < 4) {
+                currentPartnerStep++;
+                const nextEl = document.getElementById(`pStep${currentPartnerStep}`);
+                if (nextEl) nextEl.classList.remove('hidden');
+                document.getElementById('stepCounterText').textContent = `Showing Step ${currentPartnerStep} of 4`;
+                if (currentPartnerStep === 4) {
+                    document.getElementById('revealNextStepBtn').classList.add('hidden');
+                }
+            }
+        }
+
+        // Step 03: Document Submit Modal & Image Preview
+        function openSubmitModal() {
+            document.getElementById('submitModalUserId').textContent = getOrCreateUserId();
+            openModal('submitModal');
+        }
+
+        function previewUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Image exceeds 5MB limit. Please select a smaller screenshot.', 'error');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                uploadedScreenshotBase64 = e.target.result;
+                const preview = document.getElementById('screenshotPreview');
+                const placeholder = document.getElementById('uploadPlaceholder');
+                preview.src = uploadedScreenshotBase64;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleDocumentSubmit(event) {
+            event.preventDefault();
+            const accountId = document.getElementById('inputAccountId').value.trim();
+            const exnessId = document.getElementById('inputExnessId').value.trim();
+
+            if (!accountId || !exnessId || !uploadedScreenshotBase64) {
+                showToast('Please complete all fields and upload your verified screenshot.', 'error');
+                return;
+            }
+
+            const uid = getOrCreateUserId();
+            const subId = 'SUB-' + Date.now();
+            const newSubmission = {
+                id: subId,
+                userId: uid,
+                accountId: accountId,
+                exnessId: exnessId,
+                screenshot: uploadedScreenshotBase64,
+                status: 'pending',
+                submittedAt: new Date().toLocaleString()
+            };
+
+            const list = getSubmissions();
+            list.unshift(newSubmission);
+            saveSubmissions(list);
+            localStorage.setItem(STORAGE_KEYS.CURRENT_SUB_ID, subId);
+
+            // Reset form & close modal
+            document.getElementById('verificationForm').reset();
+            uploadedScreenshotBase64 = "";
+            document.getElementById('screenshotPreview').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+
+            closeModal('submitModal');
+            syncPortalUI();
+            showToast('Documents submitted! Awaiting admin approval.', 'success');
+        }
+
+        // Step 04: Premium Indicator Access Check
+        function handleIndicatorAccess() {
+            const sub = getCurrentUserSubmission();
+            const lockedView = document.getElementById('indicatorLockedView');
+            const unlockedView = document.getElementById('indicatorUnlockedView');
+
+            if (sub && sub.status === 'approved') {
+                lockedView.classList.add('hidden');
+                unlockedView.classList.remove('hidden');
+                document.getElementById('premiumCodeTextarea').value = getPortalConfig().indicatorCode;
+            } else {
+                lockedView.classList.remove('hidden');
+                unlockedView.classList.add('hidden');
+            }
+            openModal('indicatorModal');
+        }
+
+        function copyIndicatorCode() {
+            const textarea = document.getElementById('premiumCodeTextarea');
+            copyDirectText(textarea.value, 'Premium Indicator Code copied to clipboard!');
+            const label = document.getElementById('copyCodeBtnLabel');
+            if (label) {
+                label.textContent = 'Copied!';
+                setTimeout(() => { label.textContent = 'Copy Code'; }, 2000);
+            }
+        }
+
+        // Step 05: Pine Script Setup Modal
+        function openPineSetupModal() {
+            openModal('pineSetupModal');
+        }
+
+        // Admin Panel Logic
+        function openAdminLogin() {
+            document.getElementById('adminPasswordInput').value = '';
+            openModal('adminLoginModal');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const entered = document.getElementById('adminPasswordInput').value;
+            const cfg = getPortalConfig();
+            if (entered === cfg.adminPassword) {
+                closeModal('adminLoginModal');
+                renderAdminDashboard();
+                openModal('adminDashboardModal');
+                showToast('Welcome to VIP Admin Dashboard', 'success');
+            } else {
+                showToast('Incorrect admin password!', 'error');
+            }
+        }
+
+        function switchAdminTab(tab) {
+            const subTab = document.getElementById('adminTabSubmissions');
+            const setTab = document.getElementById('adminTabSettings');
+            const btnSub = document.getElementById('tabBtnSubmissions');
+            const btnSet = document.getElementById('tabBtnSettings');
+
+            if (tab === 'submissions') {
+                subTab.classList.remove('hidden');
+                setTab.classList.add('hidden');
+                btnSub.className = 'px-4 py-2 rounded-xl bg-amber-500 text-black text-xs font-bold transition';
+                btnSet.className = 'px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 text-xs font-bold transition';
+            } else {
+                subTab.classList.add('hidden');
+                setTab.classList.remove('hidden');
+                btnSet.className = 'px-4 py-2 rounded-xl bg-amber-500 text-black text-xs font-bold transition';
+                btnSub.className = 'px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10 text-xs font-bold transition';
+            }
+        }
+
+        function renderAdminDashboard() {
+            const list = getSubmissions();
+            const cfg = getPortalConfig();
+            document.getElementById('submissionCountBadge').textContent = list.length;
+
+            // Populate Settings Inputs
+            document.getElementById('adminInputExnessLink').value = cfg.exnessRegisterLink;
+            document.getElementById('adminInputPartnerLink').value = cfg.partnerChangeLink;
+            document.getElementById('adminInputPartnerCode').value = cfg.partnerCode;
+            document.getElementById('adminInputTelegramLink').value = cfg.telegramHelpLink;
+            document.getElementById('adminInputIndicatorCode').value = cfg.indicatorCode;
+
+            const container = document.getElementById('adminSubmissionsList');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 rounded-2xl bg-white/5 border border-white/10">
+                        <i class="fa-regular fa-folder-open text-3xl text-gray-500 mb-3"></i>
+                        <p class="text-sm text-gray-300 font-semibold">No Verification Submissions Yet</p>
+                        <p class="text-xs text-gray-500 mt-1">When users submit their documents in Step 03, their User ID, Account ID, Exness ID, and Screenshot will appear here.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                let badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+                let badgeText = 'Pending';
+                if (item.status === 'approved') {
+                    badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+                    badgeText = 'Approved';
+                } else if (item.status === 'rejected') {
+                    badgeClass = 'bg-red-500/20 text-red-300 border-red-500/30';
+                    badgeText = 'Rejected';
+                }
+
+                return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <img src="${item.screenshot}" alt="Verified SS" onclick="openImageLightbox('${item.id}')"
+                             title="Click to inspect full-size screenshot"
+                             class="w-20 h-20 rounded-xl object-cover border border-white/20 cursor-zoom-in shrink-0 hover:border-amber-400 transition">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-extrabold">
+                                    ${escapeHtml(item.userId)}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                                    ${badgeText}
+                                </span>
+                                <span class="text-[11px] text-gray-500">${escapeHtml(item.submittedAt)}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-300">
+                                <span class="text-gray-500">Account ID:</span> <strong class="text-white font-mono">${escapeHtml(item.accountId)}</strong>
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-300">
+                                <span class="text-gray-500">Exness ID:</span> <strong class="text-emerald-400 font-mono">${escapeHtml(item.exnessId)}</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                        <button onclick="openImageLightbox('${item.id}')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-semibold transition">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> View SS
+                        </button>
+                        <button onclick="updateSubmissionStatus('${item.id}', 'approved')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition">
+                            <i class="fa-solid fa-check mr-1"></i> Approve
+                        </button>
+                        <button onclick="updateSubmissionStatus('${item.id}', 'rejected')" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-ban mr-1"></i> Reject
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateSubmissionStatus(subId, newStatus) {
+            const list = getSubmissions();
+            const idx = list.findIndex(item => item.id === subId);
+            if (idx !== -1) {
+                list[idx].status = newStatus;
+                saveSubmissions(list);
+                renderAdminDashboard();
+                syncPortalUI();
+                showToast(`Submission marked as ${newStatus.toUpperCase()}!`, newStatus === 'approved' ? 'success' : 'info');
+            }
+        }
+
+        function openImageLightbox(subId) {
+            const item = getSubmissions().find(s => s.id === subId);
+            if (item && item.screenshot) {
+                document.getElementById('lightboxImg').src = item.screenshot;
+                openModal('imageLightboxModal');
+            }
+        }
+
+        function saveAdminSettings() {
+            const updated = {
+                ...getPortalConfig(),
+                exnessRegisterLink: document.getElementById('adminInputExnessLink').value.trim() || DEFAULT_CONFIG.exnessRegisterLink,
+                partnerChangeLink: document.getElementById('adminInputPartnerLink').value.trim() || DEFAULT_CONFIG.partnerChangeLink,
+                partnerCode: document.getElementById('adminInputPartnerCode').value.trim() || DEFAULT_CONFIG.partnerCode,
+                telegramHelpLink: document.getElementById('adminInputTelegramLink').value.trim() || DEFAULT_CONFIG.telegramHelpLink,
+                indicatorCode: document.getElementById('adminInputIndicatorCode').value
+            };
+            localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(updated));
+            syncPortalUI();
+            showToast('Configuration & Indicator Code saved!', 'success');
+        }
+
+        // Clipboard Utilities (iFrame-safe fallback included)
+        function copyText(inputId, message) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            copyDirectText(el.value, message);
+        }
+
+        function copyDirectText(text, message) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copied to clipboard!', 'success');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please copy manually.', 'error');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const existing = document.getElementById('vipToast');
+            if (existing) existing.remove();
+
+            const colors = {
+                success: 'border-emerald-500/50 bg-emerald-950/95 text-emerald-200',
+                error: 'border-red-500/50 bg-red-950/95 text-red-200',
+                info: 'border-amber-500/50 bg-gray-900/95 text-amber-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-red-400',
+                info: 'fa-circle-info text-amber-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.id = 'vipToast';
+            toast.className = `fixed top-5 right-5 z-[70] px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Initialize on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            syncPortalUI();
+        });
+    </script>
+</body>
+
+</html>
